@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Event — PanitiaKu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bb8008ba189a8735===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#475569',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#1E293B',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'error': '#BE0037',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFE4E6',
+        'on-error-container': '#4C0519',
+        'emerald': '#047857',
+        'on-emerald': '#FFFFFF',
+        'emerald-container': '#D1FAE5',
+        'on-emerald-container': '#064E3B',
+        'amber': '#B45309',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FEF3C7',
+        'on-amber-container': '#451A03',
+        'sky': '#0369A1',
+        'on-sky': '#FFFFFF',
+        'sky-container': '#E0F2FE',
+        'on-sky-container': '#0C4A6E',
+        'rose': '#BE123C',
+        'on-rose': '#FFFFFF',
+        'rose-container': '#FFE4E6',
+        'on-rose-container': '#4C0519',
+        'violet': '#6D28D9',
+        'on-violet': '#FFFFFF',
+        'violet-container': '#EDE9FE',
+        'on-violet-container': '#2E1065',
+        'teal': '#0F766E',
+        'on-teal': '#FFFFFF',
+        'teal-container': '#CCFBF1',
+        'on-teal-container': '#134E4A',
+        'orange': '#C2410C',
+        'on-orange': '#FFFFFF',
+        'orange-container': '#FFEDD5',
+        'on-orange-container': '#431407',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Left Sidebar (Shell Parity) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-60 lg:fixed lg:inset-y-0 lg:left-0 bg-surface-container-lowest border-r border-outline-variant z-30 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center gap-3 px-6 h-16 border-b border-outline-variant">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">PanitiaKu</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Attendance OS</span>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 px-3 py-5 flex flex-col gap-1">
+        <a href="#dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#events" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+          <span class="font-title text-title-md" data-design-text-token="title-md">Events</span>
+        </a>
+        <a href="#committees" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Committees</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-outline-variant">
+        <div class="flex items-center gap-3 px-2 py-1.5 rounded bg-surface-container-low">
+          <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="font-label text-label-md" data-design-text-token="label-md">AR</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Aulia Rahman</span>
+            <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Sekretaris Umum</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-h-[1024px] lg:pl-60 min-w-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+      <!-- Main Area -->
+      <main class="flex-1 px-6 py-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Top Page Header: Title, Filter Tabs, + Create Event -->
+        <header class="flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button type="button" id="mobile-menu-btn" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[20px]">menu</span>
+              </button>
+              <div class="flex flex-col gap-1">
+                <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Daftar Event</h1>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Manage scheduled committee meetings, briefings, and attendance sheets.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center shrink-0">
+              <!-- COMPONENT: button-primary -->
+              <button id="create-event-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">+ Create Event</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <div role="tablist" aria-label="Filter events by status" class="inline-flex items-center gap-1 p-1 rounded bg-surface-container-low border border-outline-variant">
+              <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab px-3.5 py-1.5 rounded bg-surface-container-lowest text-on-surface shadow-sm transition-colors duration-state-change">
+                <span class="font-title text-title-md" data-design-text-token="title-md">All</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="Upcoming" class="filter-tab px-3.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Upcoming</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="Completed" class="filter-tab px-3.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Completed</span>
+              </button>
+            </div>
+
+            <span id="event-count-label" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 Events</span>
+          </div>
+        </header>
+
+        <!-- 3-Column Responsive Event Card Grid -->
+        <section aria-label="Event cards" id="events-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+          <!-- Cards rendered dynamically via script -->
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Event Modal -->
+  <div id="create-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-md shadow-lg p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h2 id="create-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Create New Event</h2>
+        <button type="button" id="close-create-modal" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-outline hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form id="create-event-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Event Title</span>
+          <input id="ev-title" type="text" required placeholder="e.g., Technical Meeting Peserta" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Date</span>
+            <input id="ev-date" type="text" required placeholder="10 Dec 2026" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Time</span>
+            <input id="ev-time" type="text" required placeholder="15:00 – 17:00 WIB" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Room Location</span>
+          <input id="ev-room" type="text" required placeholder="e.g., Ruang Sidang 2, Lt. 2" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancel-create-modal" class="px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary hover:opacity-95">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Event</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var events = [
+        {
+          id: 1,
+          title: "Rapat Pleno 2",
+          status: "Upcoming",
+          date: "Thu, 3 Dec 2026",
+          time: "14:00 – 16:30 WIB",
+          room: "Auditorium Lt. 3, Gedung Rektorat",
+          present: 38,
+          total: 45
+        },
+        {
+          id: 2,
+          title: "Technical Meeting",
+          status: "Upcoming",
+          date: "Tue, 8 Dec 2026",
+          time: "15:30 – 18:00 WIB",
+          room: "Hall Utama Student Center",
+          present: 41,
+          total: 45
+        },
+        {
+          id: 3,
+          title: "Briefing Logistik",
+          status: "Upcoming",
+          date: "Fri, 11 Dec 2026",
+          time: "09:00 – 11:30 WIB",
+          room: "Ruang Rapat B204",
+          present: 18,
+          total: 22
+        },
+        {
+          id: 4,
+          title: "Rapat Pleno 1",
+          status: "Completed",
+          date: "Thu, 19 Nov 2026",
+          time: "14:00 – 16:00 WIB",
+          room: "Auditorium Lt. 3, Gedung Rektorat",
+          present: 42,
+          total: 45
+        },
+        {
+          id: 5,
+          title: "Koordinasi Divisi PDD",
+          status: "Completed",
+          date: "Mon, 16 Nov 2026",
+          time: "16:00 – 17:30 WIB",
+          room: "Co-Working Space Perpustakaan",
+          present: 14,
+          total: 15
+        },
+        {
+          id: 6,
+          title: "First Gathering Panitia",
+          status: "Completed",
+          date: "Sat, 7 Nov 2026",
+          time: "10:00 – 12:30 WIB",
+          room: "Aula Fakultas Teknik",
+          present: 44,
+          total: 45
+        }
+      ];
+
+      var activeFilter = "all";
+      var grid = document.getElementById("events-grid");
+      var countLabel = document.getElementById("event-count-label");
+      var tabs = document.querySelectorAll(".filter-tab");
+
+      function renderCards() {
+        var filtered = events.filter(function (ev) {
+          return activeFilter === "all" || ev.status === activeFilter;
+        });
+
+        countLabel.textContent = filtered.length + (filtered.length === 1 ? " Event" : " Events");
+        grid.innerHTML = "";
+
+        filtered.forEach(function (ev) {
+          var isUpcoming = ev.status === "Upcoming";
+          var badgeClass = isUpcoming
+            ? "bg-sky-container text-on-sky-container"
+            : "bg-secondary-container text-on-secondary-container";
+
+          var article = document.createElement("article");
+          article.setAttribute("data-component-id", "card-action");
+          article.setAttribute("data-component-type", "card");
+          article.setAttribute("data-component-variant", "action");
+          article.className = "h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-5 hover:border-primary/40 transition-colors duration-state-change";
+
+          article.innerHTML =
+            '<div class="flex flex-col gap-3.5">' +
+              '<div class="flex items-center justify-end">' +
+                '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full shrink-0 ' + badgeClass + '">' +
+                  '<span class="font-label text-label-md" data-design-text-token="label-md">' + ev.status + '</span>' +
+                '</span>' +
+              '</div>' +
+              '<h2 class="font-headline text-title-lg text-on-surface leading-snug text-balance" data-design-text-token="title-lg">' + ev.title + '</h2>' +
+              '<div class="flex flex-col gap-2 text-on-surface-variant">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="material-symbols-outlined text-[17px] text-primary shrink-0" aria-hidden="true">calendar_today</span>' +
+                  '<span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">' + ev.date + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="material-symbols-outlined text-[17px] text-primary shrink-0" aria-hidden="true">schedule</span>' +
+                  '<span class="font-body text-body-md tabular-nums" data-design-text-token="body-md">' + ev.time + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="material-symbols-outlined text-[17px] text-primary shrink-0" aria-hidden="true">location_on</span>' +
+                  '<span class="font-body text-body-md" data-design-text-token="body-md">' + ev.room + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-2 pt-1">' +
+                  '<span class="material-symbols-outlined text-[17px] text-emerald shrink-0" aria-hidden="true">how_to_reg</span>' +
+                  '<span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">' + ev.present + ' / ' + ev.total + ' Present</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pt-1 border-t border-outline-variant">' +
+              '<a href="../event-attendance/EventAttendance.html" class="mt-3 w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-primary-container hover:text-primary hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">' +
+                '<span class="font-label text-label-lg" data-design-text-token="label-lg">Manage Attendance</span>' +
+              '</a>' +
+            '</div>';
+
+          grid.appendChild(article);
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activeFilter = tab.getAttribute("data-filter");
+          tabs.forEach(function (t) {
+            var isSelected = t === tab;
+            t.setAttribute("aria-selected", isSelected ? "true" : "false");
+            if (isSelected) {
+              t.className = "filter-tab px-3.5 py-1.5 rounded bg-surface-container-lowest text-on-surface shadow-sm transition-colors duration-state-change";
+            } else {
+              t.className = "filter-tab px-3.5 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change";
+            }
+          });
+          renderCards();
+        });
+      });
+
+      var modal = document.getElementById("create-modal");
+      var openBtn = document.getElementById("create-event-btn");
+      var closeBtn = document.getElementById("close-create-modal");
+      var cancelBtn = document.getElementById("cancel-create-modal");
+      var form = document.getElementById("create-event-form");
+
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      openBtn.addEventListener("click", function () {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.getElementById("ev-title").focus();
+      });
+      closeBtn.addEventListener("click", closeModal);
+      cancelBtn.addEventListener("click", closeModal);
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var title = document.getElementById("ev-title").value.trim();
+        var date = document.getElementById("ev-date").value.trim();
+        var time = document.getElementById("ev-time").value.trim();
+        var room = document.getElementById("ev-room").value.trim();
+        if (!title || !date || !time || !room) return;
+        events.unshift({
+          id: Date.now(),
+          title: title,
+          status: "Upcoming",
+          date: date,
+          time: time,
+          room: room,
+          present: 0,
+          total: 45
+        });
+        form.reset();
+        closeModal();
+        renderCards();
+      });
+
+      renderCards();
+    })();
+  </script>
+
+
+</body></html>
