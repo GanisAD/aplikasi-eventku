@@ -15,6 +15,8 @@
     search: '',
     divisionFilter: 'all',
     assignModalOpen: false,
+    qrCardOpen: @js((bool) $event->is_checkin_open),
+    copiedLink: false,
     statuses: @js($initialStatuses),
     selectedAssignIds: [],
     allUnassignedIds: @js($allUnassignedIds),
@@ -110,6 +112,17 @@
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
                     <span class="font-label text-label-md">{{ ucfirst($event->status) }}</span>
                 </span>
+                @if ($event->is_checkin_open)
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-container text-on-emerald-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                        <span class="font-label text-label-md">Check-In Open</span>
+                    </span>
+                @else
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span>
+                        <span class="font-label text-label-md">Check-In Closed</span>
+                    </span>
+                @endif
                 <h2 class="font-headline text-headline-lg text-on-surface text-balance">{{ $event->title }}</h2>
             </div>
 
@@ -133,12 +146,74 @@
             </div>
         </div>
 
-        <div class="flex items-center shrink-0">
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <form action="{{ route('events.toggle-checkin', $event) }}" method="POST">
+                @csrf
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border transition-colors duration-state-change {{ $event->is_checkin_open ? 'border-emerald/40 bg-emerald-container text-on-emerald-container hover:opacity-90' : 'border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low' }}">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                    <span class="font-label text-label-lg">{{ $event->is_checkin_open ? 'Close Check-In' : 'Self Check-In QR' }}</span>
+                </button>
+            </form>
+
+            @if ($event->is_checkin_open && $event->checkin_token)
+                <button type="button" @click="qrCardOpen = !qrCardOpen" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change" :aria-expanded="qrCardOpen.toString()">
+                    <span class="material-symbols-outlined text-[18px]" x-text="qrCardOpen ? 'expand_less' : 'expand_more'" aria-hidden="true">expand_less</span>
+                    <span class="font-label text-label-md">QR</span>
+                </button>
+            @endif
+
             <button type="button" @click="assignModalOpen = true" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
                 <span class="font-label text-label-lg">+ Assign Committee</span>
             </button>
         </div>
     </article>
+
+    @if ($event->is_checkin_open && $event->checkin_token)
+        @php
+            $checkinUrl = route('checkin.form', $event->checkin_token);
+        @endphp
+        <!-- Collapsible Self Check-In QR Card -->
+        <section x-show="qrCardOpen" x-transition class="w-full bg-surface-container-lowest border border-primary/30 rounded-md p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex flex-col gap-3 flex-1 min-w-0 w-full">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">qr_code_scanner</span>
+                        <span class="font-label text-label-md">Self Check-In Aktif</span>
+                    </span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Panitia dapat scan QR atau buka tautan untuk presensi mandiri.</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="flex flex-col gap-0.5">
+                        <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">6-Digit Token</span>
+                        <span class="font-mono text-headline-lg text-primary tracking-widest select-all">{{ $event->checkin_token }}</span>
+                    </div>
+
+                    <div class="flex-1 min-w-[220px] flex flex-col gap-1">
+                        <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Check-In URL</span>
+                        <div class="flex items-center gap-2">
+                            <input type="text" readonly value="{{ $checkinUrl }}" class="w-full rounded border border-outline-variant bg-surface-container-low px-3 py-1.5 font-mono text-mono-sm text-on-surface focus:outline-none">
+                            <button type="button"
+                                    @click="navigator.clipboard.writeText(@js($checkinUrl)); copiedLink = true; setTimeout(() => copiedLink = false, 2000)"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-primary-container hover:text-primary hover:border-primary/40 shrink-0 transition-colors">
+                                <span class="material-symbols-outlined text-[16px]" aria-hidden="true" x-text="copiedLink ? 'check' : 'content_copy'">content_copy</span>
+                                <span class="font-label text-label-md" x-text="copiedLink ? 'Copied!' : 'Copy'">Copy</span>
+                            </button>
+                            <a href="{{ $checkinUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary-container text-primary hover:opacity-90 shrink-0 transition-opacity">
+                                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                                <span class="font-label text-label-md">Buka</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-1.5 p-3 rounded-md bg-white border border-outline-variant shrink-0">
+                <div id="event-checkin-qr" class="w-[120px] h-[120px] flex items-center justify-center"></div>
+                <span class="font-mono text-label-sm text-on-surface-variant">Scan to Check-In</span>
+            </div>
+        </section>
+    @endif
 
     <!-- Full-Width Attendance Sheet Card -->
     <section aria-labelledby="attendance-sheet-title" class="w-full bg-surface-container-lowest border border-outline-variant rounded-md shadow-sm flex flex-col overflow-hidden">
@@ -433,3 +508,24 @@
         </div>
     </div>
 @endsection
+
+@if ($event->is_checkin_open && $event->checkin_token)
+    @push('scripts')
+        <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const container = document.getElementById('event-checkin-qr');
+                if (container && typeof QRCode !== 'undefined') {
+                    new QRCode(container, {
+                        text: @js(route('checkin.form', $event->checkin_token)),
+                        width: 120,
+                        height: 120,
+                        colorDark: '#0F172A',
+                        colorLight: '#FFFFFF',
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                }
+            });
+        </script>
+    @endpush
+@endif

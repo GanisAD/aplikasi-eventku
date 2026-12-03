@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Committee;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -61,29 +63,56 @@ class CommitteeController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'nrp' => ['required', 'string', 'max:50', 'unique:committees,nrp'],
+            'nrp' => ['required', 'string', 'max:50', 'unique:committees,nrp', 'unique:users,nrp'],
             'name' => ['required', 'string', 'max:255'],
             'division' => ['required', 'string', 'max:100'],
             'contact' => ['nullable', 'string', 'max:100'],
         ]);
 
-        Committee::create($validated);
+        DB::transaction(function () use ($validated) {
+            $user = User::create([
+                'name' => $validated['name'],
+                'nrp' => $validated['nrp'],
+                'role' => 'panitia',
+                'password' => Hash::make($validated['nrp']),
+            ]);
+
+            Committee::create([
+                ...$validated,
+                'user_id' => $user->id,
+            ]);
+        });
 
         return redirect()
             ->route('committees.index')
-            ->with('success', 'Anggota panitia berhasil ditambahkan.');
+            ->with('success', 'Anggota panitia & akun login berhasil ditambahkan.');
     }
 
     public function update(Request $request, Committee $committee): RedirectResponse
     {
         $validated = $request->validate([
-            'nrp' => ['required', 'string', 'max:50', Rule::unique('committees', 'nrp')->ignore($committee->id)],
+            'nrp' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('committees', 'nrp')->ignore($committee->id),
+                Rule::unique('users', 'nrp')->ignore($committee->user_id),
+            ],
             'name' => ['required', 'string', 'max:255'],
             'division' => ['required', 'string', 'max:100'],
             'contact' => ['nullable', 'string', 'max:100'],
         ]);
 
-        $committee->update($validated);
+        DB::transaction(function () use ($committee, $validated) {
+            $committee->update($validated);
+
+            if ($committee->user) {
+                $committee->user->update([
+                    'name' => $validated['name'],
+                    'nrp' => $validated['nrp'],
+                ]);
+            }
+        });
 
         return redirect()
             ->route('committees.index')

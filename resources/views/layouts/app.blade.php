@@ -55,35 +55,62 @@
             </div>
 
             <nav aria-label="Mobile navigation" class="flex-1 px-3 py-5 flex flex-col gap-1">
-                <a href="{{ route('dashboard') }}"
-                   @if(request()->routeIs('dashboard*')) aria-current="page" @endif
-                   class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('dashboard*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
-                    <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('dashboard*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">dashboard</span>
-                    <span class="{{ request()->routeIs('dashboard*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Dashboard</span>
-                </a>
-                <a href="{{ route('events.index') }}"
-                   @if(request()->routeIs('events.*')) aria-current="page" @endif
-                   class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('events.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
-                    <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('events.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">calendar_month</span>
-                    <span class="{{ request()->routeIs('events.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Events</span>
-                </a>
-                <a href="{{ route('committees.index') }}"
-                   @if(request()->routeIs('committees.*')) aria-current="page" @endif
-                   class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('committees.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
-                    <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('committees.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">groups</span>
-                    <span class="{{ request()->routeIs('committees.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Committees</span>
-                </a>
+                @if (auth()->user()?->isAdmin())
+                    <a href="{{ route('dashboard') }}"
+                       @if(request()->routeIs('dashboard*')) aria-current="page" @endif
+                       class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('dashboard*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
+                        <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('dashboard*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">dashboard</span>
+                        <span class="{{ request()->routeIs('dashboard*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Dashboard</span>
+                    </a>
+                    <a href="{{ route('events.index') }}"
+                       @if(request()->routeIs('events.*')) aria-current="page" @endif
+                       class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('events.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
+                        <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('events.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">calendar_month</span>
+                        <span class="{{ request()->routeIs('events.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Events</span>
+                    </a>
+                    <a href="{{ route('committees.index') }}"
+                       @if(request()->routeIs('committees.*')) aria-current="page" @endif
+                       class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('committees.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
+                        <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('committees.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">groups</span>
+                        <span class="{{ request()->routeIs('committees.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Committees</span>
+                    </a>
+                @else
+                    <a href="{{ route('panitia.dashboard') }}"
+                       @if(request()->routeIs('panitia.*')) aria-current="page" @endif
+                       class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('panitia.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
+                        <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('panitia.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">how_to_reg</span>
+                        <span class="{{ request()->routeIs('panitia.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Presensi Saya</span>
+                    </a>
+                @endif
             </nav>
 
+            @php
+                $authUser = auth()->user();
+                $userName = $authUser?->name ?? 'User';
+                $nameParts = preg_split('/\s+/', trim($userName));
+                $userInitials = count($nameParts) >= 2
+                    ? strtoupper(substr($nameParts[0], 0, 1) . substr($nameParts[1], 0, 1))
+                    : strtoupper(substr($userName, 0, 2));
+                $userRoleLabel = $authUser?->isAdmin() ? 'Admin / Sekretaris' : 'Panitia (' . ($authUser?->nrp ?? '') . ')';
+            @endphp
+
             <div class="p-4 border-t border-outline-variant">
-                <div class="flex items-center gap-3 px-2 py-1.5 rounded bg-surface-container-low">
-                    <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
-                        <span class="font-label text-label-md">AR</span>
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded bg-surface-container-low">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                            <span class="font-label text-label-md">{{ $userInitials }}</span>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span class="font-title text-title-md text-on-surface truncate">{{ $userName }}</span>
+                            <span class="font-body text-body-sm text-on-surface-variant truncate">{{ $userRoleLabel }}</span>
+                        </div>
                     </div>
-                    <div class="flex flex-col min-w-0">
-                        <span class="font-title text-title-md text-on-surface truncate">Aulia Rahman</span>
-                        <span class="font-body text-body-sm text-on-surface-variant truncate">Sekretaris Umum</span>
-                    </div>
+                    <form action="{{ route('logout') }}" method="POST" class="shrink-0">
+                        @csrf
+                        <button type="submit" title="Logout" aria-label="Logout" class="inline-flex items-center justify-center w-8 h-8 rounded text-outline hover:text-rose hover:bg-rose-container transition-colors duration-state-change">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </aside>
@@ -101,35 +128,52 @@
             </div>
 
             <nav aria-label="Main navigation" class="flex-1 px-3 py-5 flex flex-col gap-1">
-                <a href="{{ route('dashboard') }}"
-                   @if(request()->routeIs('dashboard*')) aria-current="page" @endif
-                   class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('dashboard*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
-                    <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('dashboard*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">dashboard</span>
-                    <span class="{{ request()->routeIs('dashboard*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Dashboard</span>
-                </a>
-                <a href="{{ route('events.index') }}"
-                   @if(request()->routeIs('events.*')) aria-current="page" @endif
-                   class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('events.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
-                    <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('events.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">calendar_month</span>
-                    <span class="{{ request()->routeIs('events.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Events</span>
-                </a>
-                <a href="{{ route('committees.index') }}"
-                   @if(request()->routeIs('committees.*')) aria-current="page" @endif
-                   class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('committees.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
-                    <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('committees.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">groups</span>
-                    <span class="{{ request()->routeIs('committees.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Committees</span>
-                </a>
+                @if (auth()->user()?->isAdmin())
+                    <a href="{{ route('dashboard') }}"
+                       @if(request()->routeIs('dashboard*')) aria-current="page" @endif
+                       class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('dashboard*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
+                        <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('dashboard*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">dashboard</span>
+                        <span class="{{ request()->routeIs('dashboard*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Dashboard</span>
+                    </a>
+                    <a href="{{ route('events.index') }}"
+                       @if(request()->routeIs('events.*')) aria-current="page" @endif
+                       class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('events.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
+                        <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('events.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">calendar_month</span>
+                        <span class="{{ request()->routeIs('events.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Events</span>
+                    </a>
+                    <a href="{{ route('committees.index') }}"
+                       @if(request()->routeIs('committees.*')) aria-current="page" @endif
+                       class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('committees.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
+                        <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('committees.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">groups</span>
+                        <span class="{{ request()->routeIs('committees.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Committees</span>
+                    </a>
+                @else
+                    <a href="{{ route('panitia.dashboard') }}"
+                       @if(request()->routeIs('panitia.*')) aria-current="page" @endif
+                       class="flex items-center gap-3 px-3 py-2.5 rounded transition-colors duration-state-change {{ request()->routeIs('panitia.*') ? 'bg-primary-container text-primary' : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface' }}">
+                        <span class="material-symbols-outlined text-[20px]" @if(request()->routeIs('panitia.*')) style="font-variation-settings: 'FILL' 1;" @endif aria-hidden="true">how_to_reg</span>
+                        <span class="{{ request()->routeIs('panitia.*') ? 'font-title text-title-md' : 'font-label text-label-lg' }}">Presensi Saya</span>
+                    </a>
+                @endif
             </nav>
 
             <div class="p-4 border-t border-outline-variant">
-                <div class="flex items-center gap-3 px-2 py-1.5 rounded bg-surface-container-low">
-                    <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
-                        <span class="font-label text-label-md">AR</span>
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded bg-surface-container-low">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                            <span class="font-label text-label-md">{{ $userInitials }}</span>
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                            <span class="font-title text-title-md text-on-surface truncate">{{ $userName }}</span>
+                            <span class="font-body text-body-sm text-on-surface-variant truncate">{{ $userRoleLabel }}</span>
+                        </div>
                     </div>
-                    <div class="flex flex-col min-w-0">
-                        <span class="font-title text-title-md text-on-surface truncate">Aulia Rahman</span>
-                        <span class="font-body text-body-sm text-on-surface-variant truncate">Sekretaris Umum</span>
-                    </div>
+                    <form action="{{ route('logout') }}" method="POST" class="shrink-0">
+                        @csrf
+                        <button type="submit" title="Logout" aria-label="Logout" class="inline-flex items-center justify-center w-8 h-8 rounded text-outline hover:text-rose hover:bg-rose-container transition-colors duration-state-change">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </aside>
@@ -150,6 +194,18 @@
                             <span class="font-label text-label-lg">{{ session('success') }}</span>
                         </div>
                         <button type="button" @click="show = false" aria-label="Tutup notifikasi" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-emerald-container/70 hover:text-on-emerald-container hover:bg-emerald/10">
+                            <span class="material-symbols-outlined text-[18px]">close</span>
+                        </button>
+                    </div>
+                @endif
+
+                @if (session('checkin_error'))
+                    <div x-data="{ show: true }" x-show="show" x-transition class="flex items-center justify-between gap-3 px-4 py-3 rounded-md bg-rose-container border border-rose/20 text-on-rose-container shadow-sm" role="alert">
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-[20px] text-rose shrink-0" aria-hidden="true">error</span>
+                            <span class="font-label text-label-lg">{{ session('checkin_error') }}</span>
+                        </div>
+                        <button type="button" @click="show = false" aria-label="Tutup peringatan" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-rose-container/70 hover:text-on-rose-container hover:bg-rose/10">
                             <span class="material-symbols-outlined text-[18px]">close</span>
                         </button>
                     </div>

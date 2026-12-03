@@ -5,8 +5,10 @@ namespace Database\Seeders;
 use App\Models\Attendance;
 use App\Models\Committee;
 use App\Models\Event;
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,6 +19,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        User::create([
+            'name' => 'Aulia Rahman',
+            'nrp' => 'admin',
+            'email' => 'admin@panitiaku.test',
+            'role' => 'admin',
+            'password' => Hash::make('password'),
+        ]);
+
         $committeesData = [
             // Acara (4)
             ['nrp' => '5025211001', 'name' => 'Nadia Putri Pratama', 'division' => 'Acara', 'contact' => '+62 812-3456-7890'],
@@ -43,7 +53,19 @@ class DatabaseSeeder extends Seeder
             ['nrp' => '5025211095', 'name' => 'Naufal Hakim', 'division' => 'Humas', 'contact' => '+62 813-7001-6523'],
         ];
 
-        $committees = collect($committeesData)->map(fn (array $data) => Committee::create($data));
+        $committees = collect($committeesData)->map(function (array $data) {
+            $user = User::create([
+                'name' => $data['name'],
+                'nrp' => $data['nrp'],
+                'role' => 'panitia',
+                'password' => Hash::make($data['nrp']),
+            ]);
+
+            return Committee::create([
+                ...$data,
+                'user_id' => $user->id,
+            ]);
+        });
 
         $event1 = Event::create([
             'title' => 'First Gathering Panitia Inti',

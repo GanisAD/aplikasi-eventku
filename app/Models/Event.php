@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Event extends Model
 {
@@ -18,13 +19,32 @@ class Event extends Model
         'event_date',
         'start_time',
         'status',
+        'checkin_token',
+        'is_checkin_open',
     ];
 
     protected function casts(): array
     {
         return [
             'event_date' => 'date',
+            'is_checkin_open' => 'boolean',
         ];
+    }
+
+    public function ensureCheckinToken(): string
+    {
+        if (! empty($this->checkin_token)) {
+            return $this->checkin_token;
+        }
+
+        do {
+            $token = Str::upper(Str::random(6));
+        } while (static::where('checkin_token', $token)->exists());
+
+        $this->checkin_token = $token;
+        $this->save();
+
+        return $token;
     }
 
     public function committees(): BelongsToMany

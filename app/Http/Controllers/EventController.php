@@ -103,4 +103,22 @@ class EventController extends Controller
             ->route('events.index')
             ->with('success', 'Event berhasil dihapus.');
     }
+
+    public function toggleCheckin(Event $event): RedirectResponse
+    {
+        if (empty($event->checkin_token)) {
+            $event->ensureCheckinToken();
+        }
+
+        $event->is_checkin_open = ! $event->is_checkin_open;
+        $event->save();
+
+        $message = $event->is_checkin_open
+            ? 'Self check-in dibuka. Kode token: ' . $event->checkin_token
+            : 'Self check-in berhasil ditutup.';
+
+        return redirect()
+            ->route('events.show', $event)
+            ->with('success', $message);
+    }
 }
