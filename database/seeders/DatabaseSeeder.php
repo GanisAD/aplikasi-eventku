@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         $committeesData = [
             // Acara (4)
             ['nrp' => '5025211001', 'name' => 'Nadia Putri Pratama', 'division' => 'Acara', 'contact' => '+62 812-3456-7890'],
-            ['nrp' => '5025211009', 'name' => 'Dimas Arya Kusuma', 'division' => 'Acara', 'contact' => '+62 821-7740-3321'],
+            ['nrp' => '5025211009', 'name' => 'Dimas Arya Kusu  ma', 'division' => 'Acara', 'contact' => '+62 821-7740-3321'],
             ['nrp' => '5025211014', 'name' => 'Clarissa Maharani', 'division' => 'Acara', 'contact' => '+62 813-4421-8890'],
             ['nrp' => '5025211022', 'name' => 'Bagas Prakoso', 'division' => 'Acara', 'contact' => '+62 856-9102-3344'],
 

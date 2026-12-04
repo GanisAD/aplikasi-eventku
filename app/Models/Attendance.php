@@ -14,6 +14,7 @@ class Attendance extends Model
 
     protected $fillable = [
         'event_id',
+        'user_id',
         'committee_id',
         'status',
         'notes',
@@ -30,6 +31,11 @@ class Attendance extends Model
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function committee(): BelongsTo

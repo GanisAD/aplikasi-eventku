@@ -19,16 +19,39 @@ class Event extends Model
         'event_date',
         'start_time',
         'status',
+        'attendance_code',
+        'is_active',
         'checkin_token',
         'is_checkin_open',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Event $event) {
+            if (blank($event->attendance_code)) {
+                $event->attendance_code = $event->generateAttendanceCode();
+            } else {
+                $event->attendance_code = Str::upper(trim($event->attendance_code));
+            }
+        });
+    }
 
     protected function casts(): array
     {
         return [
             'event_date' => 'date',
+            'is_active' => 'boolean',
             'is_checkin_open' => 'boolean',
         ];
+    }
+
+    public function generateAttendanceCode(): string
+    {
+        do {
+            $code = Str::upper(Str::random(8));
+        } while (static::where('attendance_code', $code)->exists());
+
+        return $code;
     }
 
     public function ensureCheckinToken(): string

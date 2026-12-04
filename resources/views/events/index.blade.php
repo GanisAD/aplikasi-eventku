@@ -13,6 +13,8 @@
     formLocation: '',
     formStatus: 'upcoming',
     formDescription: '',
+    formCode: '',
+    formActive: true,
     openCreate() {
         this.isEdit = false;
         this.formAction = '{{ route('events.store') }}';
@@ -22,6 +24,8 @@
         this.formLocation = '';
         this.formStatus = 'upcoming';
         this.formDescription = '';
+        this.formCode = '';
+        this.formActive = true;
         this.modalOpen = true;
     },
     openEdit(ev) {
@@ -33,6 +37,8 @@
         this.formLocation = ev.location;
         this.formStatus = ev.status;
         this.formDescription = ev.description || '';
+        this.formCode = ev.attendance_code || '';
+        this.formActive = ev.is_active;
         this.modalOpen = true;
     },
     closeModal() {
@@ -100,6 +106,8 @@
                     'location' => $event->location,
                     'status' => $event->status,
                     'description' => $event->description,
+                    'attendance_code' => $event->attendance_code,
+                    'is_active' => (bool) $event->is_active,
                 ];
             @endphp
             <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-5 hover:border-primary/40 transition-colors duration-state-change">
@@ -200,6 +208,20 @@
                     <span class="font-label text-label-md text-on-surface">Room Location</span>
                     <input name="location" type="text" required x-model="formLocation" placeholder="e.g., Ruang Sidang 2, Lt. 2" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
                 </label>
+
+                <div class="grid grid-cols-2 gap-3 items-end">
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Attendance Code</span>
+                        <input name="attendance_code" type="text" maxlength="10" x-model="formCode" placeholder="Auto-generate" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-mono text-body-md uppercase tracking-widest text-on-surface placeholder:tracking-normal placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+                    </label>
+
+                    <label class="flex items-center gap-2 px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest cursor-pointer">
+                        <input type="hidden" name="is_active" :value="formActive ? 1 : 0">
+                        <input type="checkbox" value="1" x-model="formActive" class="rounded border-outline text-primary focus:ring-primary">
+                        <span class="font-label text-label-md text-on-surface">Event Aktif</span>
+                    </label>
+                </div>
+                <p class="-mt-2 font-body text-body-sm text-on-surface-variant">Kosongkan kode untuk membuat kode attendance otomatis.</p>
 
                 <template x-if="isEdit">
                     <label class="flex flex-col gap-1.5">

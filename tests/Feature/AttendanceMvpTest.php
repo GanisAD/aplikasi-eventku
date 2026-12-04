@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Attendance;
 use App\Models\Committee;
 use App\Models\Event;
 use App\Models\User;
@@ -37,8 +38,9 @@ class AttendanceMvpTest extends TestCase
         $this->post('/login', [
             'nrp' => '5025211001',
             'password' => '5025211001',
-        ])->assertRedirect(route('panitia.dashboard'));
+        ])->assertRedirect(route('attendance.form'));
 
+        $this->get('/attendance')->assertOk()->assertSee('Kirim Kehadiran');
         $this->get('/my-attendance')->assertOk()->assertSee('Nadia Putri Pratama');
         $this->get('/dashboard')->assertForbidden();
         $this->get('/events')->assertForbidden();
@@ -267,5 +269,139 @@ class AttendanceMvpTest extends TestCase
             ->post('/my-attendance/checkin', ['token' => $event->checkin_token])
             ->assertRedirect(route('panitia.dashboard'))
             ->assertSessionHas('checkin_error');
+    }
+
+    public function test_self_checkin_accepts_attendance_code_shown_on_event_page(): void
+    {
+        $admin = $this->createAdmin();
+
+        $user = User::create([
+            'name' => 'Gita Permata',
+            'nrp' => '5025215001',
+            'role' => 'panitia',
+            'password' => Hash::make('5025215001'),
+        ]);
+        $committee = Committee::create([
+            'user_id' => $user->id,
+            'nrp' => '5025215001',
+            'name' => 'Gita Permata',
+            'division' => 'Acara',
+            'contact' => '+62 812-0000-5001',
+        ]);
+
+        $event = Event::create([
+            'title' => 'Rapat Koordinasi Kode',
+            'location' => 'Ruang Rapat',
+            'event_date' => '2026-12-24',
+            'start_time' => '10:00:00',
+            'status' => 'upcoming',
+        ]);
+
+        $event->committees()->attach($committee->id, ['status' => 'alpa']);
+
+        $this->actingAs($admin)
+            ->post("/events/{$event->id}/toggle-checkin")
+            ->assertRedirect(route('events.show', $event));
+
+        $event->refresh();
+        $code = $event->attendance_code;
+
+        $this->assertNotEmpty($code);
+
+        // The code next to the event name and the QR Card must be the same code.
+        $this->actingAs($admin)
+            ->get("/events/{$event->id}")
+            ->assertOk()
+            ->assertSee(route('checkin.form', $code))
+            ->assertDontSee($event->checkin_token);
+
+        // Entering that same code marks the panitia as present.
+        $this->actingAs($user)
+            ->post('/my-attendance/checkin', ['token' => $code])
+            ->assertRedirect(route('panitia.dashboard'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseHas('attendances', [
+            'event_id' => $event->id,
+            'committee_id' => $committee->id,
+            'status' => 'hadir',
+        ]);
+    }
+
+    public function test_user_can_submit_attendance_by_code_and_duplicates_are_prevented(): void
+    {
+        $user = User::create([
+            'name' => 'Fajar Nugraha',
+            'nrp' => '5025216001',
+            'role' => 'panitia',
+            'password' => Hash::make('5025216001'),
+        ]);
+
+        $event = Event::create([
+            'title' => 'Seminar Teknologi',
+            'location' => 'Aula Utama',
+            'event_date' => '2026-12-21',
+            'start_time' => '09:00:00',
+            'status' => 'ongoing',
+            'attendance_code' => 'att-2026',
+            'is_active' => true,
+        ]);
+
+        $this->assertSame('ATT-2026', $event->fresh()->attendance_code);
+
+        $inactiveEvent = Event::create([
+            'title' => 'Event Nonaktif',
+            'location' => 'Ruang 1',
+            'event_date' => '2026-12-22',
+            'start_time' => '10:00:00',
+            'status' => 'upcoming',
+            'attendance_code' => 'OFF-2026',
+            'is_active' => false,
+        ]);
+
+        $autoCodeEvent = Event::create([
+            'title' => 'Event Tanpa Kode',
+            'location' => 'Ruang 2',
+            'event_date' => '2026-12-23',
+            'start_time' => '11:00:00',
+            'status' => 'upcoming',
+        ]);
+
+        $this->assertNotEmpty($autoCodeEvent->fresh()->attendance_code);
+
+        $this->actingAs($user)->get('/attendance')->assertOk()->assertSee($user->name);
+
+        // Code is trimmed and case-insensitive
+        $this->actingAs($user)
+            ->post('/attendance', ['code' => '  att-2026  '])
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseHas('attendances', [
+            'event_id' => $event->id,
+            'user_id' => $user->id,
+            'status' => 'hadir',
+        ]);
+
+        // Duplicate attendance is prevented
+        $this->actingAs($user)
+            ->post('/attendance', ['code' => 'ATT-2026'])
+            ->assertSessionHas('error');
+
+        $this->assertSame(1, Attendance::where('event_id', $event->id)
+            ->where('user_id', $user->id)
+            ->count());
+
+        // Inactive and unknown codes are rejected
+        $this->actingAs($user)
+            ->post('/attendance', ['code' => $inactiveEvent->attendance_code])
+            ->assertSessionHas('error');
+
+        $this->actingAs($user)
+            ->post('/attendance', ['code' => 'TIDAKADA'])
+            ->assertSessionHas('error');
+
+        $this->actingAs($user)
+            ->post('/attendance', ['code' => ''])
+            ->assertSessionHasErrors('code');
     }
 }

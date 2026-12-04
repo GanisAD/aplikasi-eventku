@@ -81,7 +81,7 @@
                     <span class="font-label text-label-md">Self Check-In (Anti Titip Absen)</span>
                 </div>
                 <h2 class="font-headline text-headline-md text-on-surface">Catat Kehadiran</h2>
-                <p class="font-body text-body-md text-on-surface-variant">Pilih masukkan kode token 6-digit atau scan QR Code menggunakan kamera.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Masukkan kode check-in event atau scan QR Code menggunakan kamera.</p>
             </div>
 
             <!-- Mode Switcher -->
@@ -107,9 +107,9 @@
             <input
                 type="text"
                 name="token"
-                maxlength="6"
+                maxlength="10"
                 required
-                placeholder="KODE6X"
+                placeholder="KODE"
                 class="w-full sm:w-48 rounded border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-mono text-title-lg text-center uppercase tracking-widest text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary"
             >
             <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
@@ -233,7 +233,7 @@
                         { fps: 10, qrbox: { width: 220, height: 220 } },
                         (decodedText) => {
                             this.stopScanner();
-                            const match = decodedText.match(/\/checkin\/([A-Za-z0-9]{6})/);
+                            const match = decodedText.match(/\/checkin\/([^/?#]+)/);
                             const token = match ? match[1] : decodedText.trim();
                             window.location.href = '/checkin/' + encodeURIComponent(token);
                         },

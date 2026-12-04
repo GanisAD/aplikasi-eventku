@@ -19,6 +19,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    // // Attendance by code (all authenticated users)
+    // Route::get('/attendance', [AttendanceController::class, 'showForm'])->name('attendance.form');
+    // Route::post('/attendance', [AttendanceController::class, 'store'])->name('attendance.submit');
+
     // Committee (Panitia) Portal & Authenticated Self Check-In
     Route::get('/my-attendance', [PanitiaController::class, 'index'])->name('panitia.dashboard');
     Route::post('/my-attendance/checkin', [CheckinController::class, 'checkinManual'])->name('panitia.checkin.manual');

@@ -6,6 +6,7 @@ use App\Models\Committee;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class EventController extends Controller
@@ -42,9 +43,14 @@ class EventController extends Controller
             'event_date' => ['required', 'date'],
             'start_time' => ['required', 'string'],
             'status' => ['nullable', 'in:upcoming,ongoing,completed'],
+            'attendance_code' => ['nullable', 'string', 'max:10', 'unique:events,attendance_code'],
+            'is_active' => ['nullable', 'boolean'],
         ]);
 
         $validated['status'] = $validated['status'] ?? 'upcoming';
+        $validated['is_active'] = $request->has('is_active')
+            ? $request->boolean('is_active')
+            : true;
 
         Event::create($validated);
 
@@ -86,7 +92,18 @@ class EventController extends Controller
             'event_date' => ['required', 'date'],
             'start_time' => ['required', 'string'],
             'status' => ['required', 'in:upcoming,ongoing,completed'],
+            'attendance_code' => [
+                'nullable',
+                'string',
+                'max:10',
+                Rule::unique('events', 'attendance_code')->ignore($event->id),
+            ],
+            'is_active' => ['nullable', 'boolean'],
         ]);
+
+        if ($request->has('is_active')) {
+            $validated['is_active'] = $request->boolean('is_active');
+        }
 
         $event->update($validated);
 
@@ -114,7 +131,7 @@ class EventController extends Controller
         $event->save();
 
         $message = $event->is_checkin_open
-            ? 'Self check-in dibuka. Kode token: ' . $event->checkin_token
+            ? 'Self check-in dibuka. Kode check-in: '.$event->attendance_code
             : 'Self check-in berhasil ditutup.';
 
         return redirect()

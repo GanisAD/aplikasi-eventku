@@ -8,9 +8,56 @@ use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 
 class AttendanceController extends Controller
 {
+    public function showForm(): View
+    {
+        return view('attendance.form');
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'code' => ['required', 'string', 'max:10'],
+        ], [
+            'code.required' => 'Masukkan kode attendance terlebih dahulu.',
+            'code.max' => 'Kode attendance tidak boleh lebih dari 10 karakter.',
+        ]);
+
+        $code = strtoupper(trim($validated['code']));
+
+        $event = Event::where('attendance_code', $code)
+            ->where('is_active', true)
+            ->first();
+
+        if (! $event) {
+            return back()
+                ->withInput($request->only('code'))
+                ->with('error', 'Kode attendance tidak valid atau event sedang tidak aktif.');
+        }
+
+        $alreadyAttended = Attendance::where('event_id', $event->id)
+            ->where('user_id', $request->user()->id)
+            ->exists();
+
+        if ($alreadyAttended) {
+            return back()
+                ->withInput($request->only('code'))
+                ->with('error', "Anda sudah tercatat hadir pada event \"{$event->title}\".");
+        }
+
+        Attendance::create([
+            'event_id' => $event->id,
+            'user_id' => $request->user()->id,
+            'status' => 'hadir',
+            'checked_in_at' => now(),
+        ]);
+
+        return back()->with('success', "Kehadiran Anda berhasil dicatat untuk event \"{$event->title}\"!");
+    }
+
     public function assign(Request $request, Event $event): RedirectResponse
     {
         $validated = $request->validate([

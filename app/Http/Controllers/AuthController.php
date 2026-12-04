@@ -43,11 +43,9 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        $defaultRoute = Auth::user()->isAdmin()
-            ? route('dashboard')
-            : route('panitia.dashboard');
-
-        return redirect()->intended($defaultRoute);
+        return redirect()->route(
+            Auth::user()->isAdmin() ? 'dashboard' : 'panitia.dashboard'
+        );
     }
 
     public function logout(Request $request): RedirectResponse

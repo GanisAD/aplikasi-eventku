@@ -124,6 +124,13 @@
                     </span>
                 @endif
                 <h2 class="font-headline text-headline-lg text-on-surface text-balance">{{ $event->title }}</h2>
+                @if ($event->attendance_code)
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full {{ $event->is_active ? 'bg-emerald-container text-on-emerald-container' : 'bg-rose-container text-on-rose-container' }}">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">key</span>
+                        <span class="font-mono text-mono-sm tracking-widest">{{ $event->attendance_code }}</span>
+                        <span class="font-label text-label-sm">&bull; {{ $event->is_active ? 'Aktif' : 'Nonaktif' }}</span>
+                    </span>
+                @endif
             </div>
 
             @if ($event->description)
@@ -155,7 +162,7 @@
                 </button>
             </form>
 
-            @if ($event->is_checkin_open && $event->checkin_token)
+            @if ($event->is_checkin_open && $event->attendance_code)
                 <button type="button" @click="qrCardOpen = !qrCardOpen" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change" :aria-expanded="qrCardOpen.toString()">
                     <span class="material-symbols-outlined text-[18px]" x-text="qrCardOpen ? 'expand_less' : 'expand_more'" aria-hidden="true">expand_less</span>
                     <span class="font-label text-label-md">QR</span>
@@ -168,9 +175,9 @@
         </div>
     </article>
 
-    @if ($event->is_checkin_open && $event->checkin_token)
+    @if ($event->is_checkin_open && $event->attendance_code)
         @php
-            $checkinUrl = route('checkin.form', $event->checkin_token);
+            $checkinUrl = route('checkin.form', $event->attendance_code);
         @endphp
         <!-- Collapsible Self Check-In QR Card -->
         <section x-show="qrCardOpen" x-transition class="w-full bg-surface-container-lowest border border-primary/30 rounded-md p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -185,8 +192,8 @@
 
                 <div class="flex flex-wrap items-center gap-4">
                     <div class="flex flex-col gap-0.5">
-                        <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">6-Digit Token</span>
-                        <span class="font-mono text-headline-lg text-primary tracking-widest select-all">{{ $event->checkin_token }}</span>
+                        <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Kode Check-In</span>
+                        <span class="font-mono text-headline-lg text-primary tracking-widest select-all">{{ $event->attendance_code }}</span>
                     </div>
 
                     <div class="flex-1 min-w-[220px] flex flex-col gap-1">
@@ -509,7 +516,7 @@
     </div>
 @endsection
 
-@if ($event->is_checkin_open && $event->checkin_token)
+@if ($event->is_checkin_open && $event->attendance_code)
     @push('scripts')
         <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
         <script>
@@ -517,7 +524,7 @@
                 const container = document.getElementById('event-checkin-qr');
                 if (container && typeof QRCode !== 'undefined') {
                     new QRCode(container, {
-                        text: @js(route('checkin.form', $event->checkin_token)),
+                        text: @js(route('checkin.form', $event->attendance_code)),
                         width: 120,
                         height: 120,
                         colorDark: '#0F172A',

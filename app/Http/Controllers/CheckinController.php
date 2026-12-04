@@ -6,6 +6,7 @@ use App\Models\Attendance;
 use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class CheckinController extends Controller
 {
@@ -17,10 +18,10 @@ class CheckinController extends Controller
     public function checkinManual(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'token' => ['required', 'string', 'size:6'],
+            'token' => ['required', 'string', 'max:10'],
         ], [
-            'token.required' => 'Masukkan kode token 6 karakter terlebih dahulu.',
-            'token.size' => 'Kode token harus terdiri dari tepat 6 karakter.',
+            'token.required' => 'Masukkan kode check-in terlebih dahulu.',
+            'token.max' => 'Kode check-in tidak boleh lebih dari 10 karakter.',
         ]);
 
         return $this->processCheckin($request, $validated['token']);
@@ -28,7 +29,10 @@ class CheckinController extends Controller
 
     private function processCheckin(Request $request, string $token): RedirectResponse
     {
-        $event = Event::where('checkin_token', strtoupper(trim($token)))->first();
+        $code = Str::upper(trim($token));
+
+        $event = Event::where('attendance_code', $code)->first()
+            ?? Event::where('checkin_token', $code)->first();
 
         if (! $event) {
             return redirect()
